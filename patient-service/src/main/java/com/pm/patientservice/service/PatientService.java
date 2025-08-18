@@ -9,4 +9,5 @@ public interface PatientService {
     List<PatientResponseDto> findAll();
     PatientResponseDto createPatient(PatientRequestDto patientRequest);
     PatientResponseDto updatePatient(UUID id, PatientRequestDto patientRequest);
+    void deletePatient(UUID id);
 }

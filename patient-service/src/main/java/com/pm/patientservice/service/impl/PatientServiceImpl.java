@@ -42,7 +42,7 @@ public class PatientServiceImpl implements PatientService {
 
         if (patientRepository.existsByEmailAndIdNot(patientRequest.getEmail(), id)) {
             throw new EmailAlreadyExistsException(
-                    "A Patient with this email " + "already exists"
+                    "A Patient with this email " + "already exists "
                             + patientRequest.getEmail());
         }
 
@@ -54,4 +54,12 @@ public class PatientServiceImpl implements PatientService {
         Patient updatedPatient = patientRepository.save(patient);
         return PatientMapper.toDto(updatedPatient);
     }
+
+    public void deletePatient(UUID id) {
+        Patient patient = patientRepository
+                .findById(id)
+                .orElseThrow(() -> new PatientNotFoundException("Patient not found with ID: " + id));
+        patientRepository.deleteById(patient.getId());
+    }
+
 }

@@ -19,7 +19,7 @@ public class Patient {
     private String name;
 
     @NotNull
-    @Email
+    @Email(message = "Email must be valid")
     @Column(unique = true)
     private String email;
 
